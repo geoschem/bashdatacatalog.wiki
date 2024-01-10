@@ -27,10 +27,10 @@ In general, the workflow for downloading GEOS-Chem input data is:
 
 ## Installation
 
-Refer to the [Installation Instructions](https://github.com/LiamBindle/bashdatacatalog/wiki/1.-Installation). In brief, run the following command, answer the prompts, and restart your terminal.
+Refer to the [Installation Instructions](https://github.com/geoschem/bashdatacatalog/wiki/1.-Installation). In brief, run the following command, answer the prompts, and restart your terminal.
 
 ```console
-$ bash <(curl -s https://raw.githubusercontent.com/LiamBindle/bashdatacatalog/main/install.sh)
+$ bash <(curl -s https://raw.githubusercontent.com/geoschem/bashdatacatalog/main/install.sh)
 ```
 
 ## 💡 Set Up Instructions
@@ -209,7 +209,7 @@ liam@/ExtData$ bashdatacatalog-list -am -r 2018-06-30,2018-08-01 -f xargs-curl I
 
 Here, `-f xargs-curl` means the output file list should be formatted for piping into `xargs curl`.
 
-📖 You can find a list of useful list commands here: [Useful Commands](https://github.com/LiamBindle/bashdatacatalog/wiki/3.-Useful-Commands).
+📖 You can find a list of useful list commands here: [Useful Commands](https://github.com/geoschem/bashdatacatalog/wiki/3.-Useful-Commands).
 
 ## Caveats
 
