@@ -43,10 +43,10 @@ _Note: These set up instructions work for pre-existing (in-place set up) and new
 First, create a directory to house your catalog files. Navigate to the top-level of the GEOS-Chem data directory (the directory with `HEMCO/`, `CHEM_INPUTS/`, etc.) and create a new directory called `InputDataCatalogs`. Inside this directory, create subdirectories for the GEOS-Chem versions you work with.
 
 ```console
-liam@~$ cd /ExtData  # navigate to GEOS-Chem data
-liam@/ExtData$ mkdir InputDataCatalogs       # new directory for catalog files
-liam@/ExtData$ mkdir InputDataCatalogs/13.2  # " for 13.2-specific catalogs
-liam@/ExtData$ mkdir InputDataCatalogs/13.3  # " for 13.3-specific catalogs
+$ cd /ExtData                   # navigate to GEOS-Chem data
+$ mkdir InputDataCatalogs       # new directory for catalog files
+$ mkdir InputDataCatalogs/13.2  # " for 13.2-specific catalogs
+$ mkdir InputDataCatalogs/13.3  # " for 13.3-specific catalogs
 ```
 
 Next, download the catalogs for the GEOS-Chem versions you work with. Since `MeteorologicalInputs.csv` doesn't change between GEOS-Chem versions, put it in `InputDataCatalogs/`. Since `EmissionsInputs.csv`, `ChemistryInputs.csv`, and `InitialConditions.csv` do change between GEOS-Chem versions, put those in the version specific subdirectories. Input data catalogs can be downloaded from http://geoschemdata.wustl.edu/ExtData/DataCatalogs/.
@@ -56,23 +56,23 @@ Next, download the catalogs for the GEOS-Chem versions you work with. Since `Met
 
 Download the catalog for metfields:
 ```console
-liam@/ExtData$ cd InputDataCatalogs
-liam@/ExtData/InputDataCatalogs$ wget http://geoschemdata.wustl.edu/ExtData/DataCatalogs/MeteorologicalInputs.csv
+$ cd InputDataCatalogs
+$ wget http://geoschemdata.wustl.edu/ExtData/DataCatalogs/MeteorologicalInputs.csv
 ```
 
 Download the 13.2-specific catalogs:
 ```console
-liam@/ExtData/InputDataCatalogs$ cd 13.2
-liam@/ExtData/InputDataCatalogs/13.2$ wget http://geoschemdata.wustl.edu/ExtData/DataCatalogs/13.2/ChemistryInputs.csv
-liam@/ExtData/InputDataCatalogs/13.2$ wget http://geoschemdata.wustl.edu/ExtData/DataCatalogs/13.2/EmissionsInputs.csv
-liam@/ExtData/InputDataCatalogs/13.2$ wget http://geoschemdata.wustl.edu/ExtData/DataCatalogs/13.2/InitialConditions.csv
+$ cd 13.2
+$ wget http://geoschemdata.wustl.edu/ExtData/DataCatalogs/13.2/ChemistryInputs.csv
+$ wget http://geoschemdata.wustl.edu/ExtData/DataCatalogs/13.2/EmissionsInputs.csv
+$ wget http://geoschemdata.wustl.edu/ExtData/DataCatalogs/13.2/InitialConditions.csv
 ```
 Download the 13.3-specific catalogs:
 ```console
-liam@/ExtData/InputDataCatalogs/13.2$ cd ../13.3
-liam@/ExtData/InputDataCatalogs/13.3$ wget http://geoschemdata.wustl.edu/ExtData/DataCatalogs/13.3/ChemistryInputs.csv
-liam@/ExtData/InputDataCatalogs/13.3$ wget http://geoschemdata.wustl.edu/ExtData/DataCatalogs/13.3/EmissionsInputs.csv
-liam@/ExtData/InputDataCatalogs/13.3$ wget http://geoschemdata.wustl.edu/ExtData/DataCatalogs/13.3/InitialConditions.csv
+$ cd ../13.3
+$ wget http://geoschemdata.wustl.edu/ExtData/DataCatalogs/13.3/ChemistryInputs.csv
+$ wget http://geoschemdata.wustl.edu/ExtData/DataCatalogs/13.3/EmissionsInputs.csv
+$ wget http://geoschemdata.wustl.edu/ExtData/DataCatalogs/13.3/InitialConditions.csv
 ```
 </details>
 
@@ -105,8 +105,8 @@ As an example, lets configure MeteorologicalInputs.csv so that the collection wi
 Navigate to the top-level of your GEOS-Chem data directory. First, you need to fetch collection metadata (the information about what files exist in each collection). This is done with the `bashdatacatalog-fetch` command which takes catalog files as its arguments. See `bashdatacatalog-fetch -h` for more details. 
 
 ```console
-liam@~$ cd /ExtData  # IMPORTANT: navigate to top-level of GEOS-Chem input data
-liam@/ExtData$ bashdatacatalog-fetch InputDataCatalogs/*.csv InputDataCatalogs/**/*.csv
+$ cd /ExtData  # IMPORTANT: navigate to top-level of GEOS-Chem input data
+$ bashdatacatalog-fetch InputDataCatalogs/*.csv InputDataCatalogs/**/*.csv
 ```
 <details>
 <summary>Click to see expected output</summary>
@@ -196,7 +196,7 @@ Fetching downloads the latest metadata for every active collection in your catal
 Now that you have fetched, you can run `bashdatacatalog-list` commands. You can tailor this command the generate various types of file lists using its command-line arguments. See `bashdatacatalog-list -h` for details. A common use case is generating a list of required input files that missing in your local file system.
 
 ```console
-liam@/ExtData$ bashdatacatalog-list -am -r 2018-06-30,2018-08-01 InputDataCatalogs/*.csv InputDataCatalogs/**/*.csv
+$ bashdatacatalog-list -am -r 2018-06-30,2018-08-01 InputDataCatalogs/*.csv InputDataCatalogs/**/*.csv
 ```
 
 Here, `-a` means "all" files (temporal files and static files), `-m` means "missing" (list files that are absent locally), `-r START,END` is the date-range of your simulation (you should add an extra day before/after your simulation), and the remaining arguments are the paths to your catalog files.
@@ -204,7 +204,7 @@ Here, `-a` means "all" files (temporal files and static files), `-m` means "miss
 The command can be easily modified so that it generates a list of missing files that is compatible with `xargs curl` to download all the files you are missing:
 
 ```console
-liam@/ExtData$ bashdatacatalog-list -am -r 2018-06-30,2018-08-01 -f xargs-curl InputDataCatalogs/*.csv InputDataCatalogs/**/*.csv | xargs curl
+$ bashdatacatalog-list -am -r 2018-06-30,2018-08-01 -f xargs-curl InputDataCatalogs/*.csv InputDataCatalogs/**/*.csv | xargs curl
 ```
 
 Here, `-f xargs-curl` means the output file list should be formatted for piping into `xargs curl`.
@@ -219,7 +219,7 @@ When using the `-r` option in `bashdatacatalog-list` (date range filtering), you
 For example, if you plan to run a simulation for 2019-01-01 to 2019-12-31, you should use an `-r` range like
 
 ```console
-liam@/ExtData$ bashdatacatalog-list -am -r 2018-12-31,2020-01-01 InputDataCatalogs/*.csv InputDataCatalogs/**/*.csv
+$ bashdatacatalog-list -am -r 2018-12-31,2020-01-01 InputDataCatalogs/*.csv InputDataCatalogs/**/*.csv
 ```
 
 ### Static Overhead
