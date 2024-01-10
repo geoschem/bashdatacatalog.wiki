@@ -49,7 +49,7 @@ $ mkdir InputDataCatalogs/13.2  # " for 13.2-specific catalogs
 $ mkdir InputDataCatalogs/13.3  # " for 13.3-specific catalogs
 ```
 
-Next, download the catalogs for the GEOS-Chem versions you work with. Since `MeteorologicalInputs.csv` doesn't change between GEOS-Chem versions, put it in `InputDataCatalogs/`. Since `EmissionsInputs.csv`, `ChemistryInputs.csv`, and `InitialConditions.csv` do change between GEOS-Chem versions, put those in the version specific subdirectories. Input data catalogs can be downloaded from http://geoschemdata.wustl.edu/ExtData/DataCatalogs/.
+Next, download the catalogs for the GEOS-Chem versions you work with. Since `MeteorologicalInputs.csv` doesn't change between GEOS-Chem versions, put it in `InputDataCatalogs/`. Since `EmissionsInputs.csv`, `ChemistryInputs.csv`, and `InitialConditions.csv` do change between GEOS-Chem versions, put those in the version specific subdirectories. Input data catalogs can be downloaded from http://github.com/geoschem/input-data-catalogs/.
 
 <details>
 <summary>Expand to see examples of downloading catalog files</summary>
